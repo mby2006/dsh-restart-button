@@ -125,7 +125,7 @@ dsh plugin --profile desktop add github:mby2006/dsh-restart-button
 // ~/.dsh/profiles/desktop/package.json
 {
   "dependencies": {
-    "dsh-restart-button": "link:.../plugins/restart-button"
+    "dsh-restart-button": "link:.../plugins/dsh-restart-button"
   },
   "dsh": { "profile": { "bundles": ["dsh-restart-button"] } }
 }
@@ -177,7 +177,7 @@ dsh-restart-button/
 └── package.json
 ```
 
-> 包名 `dsh-restart-button`，插件 id 仍是 `restart-button`。本地开发目录可以叫 `restart-button`，与包名不一致不影响加载 —— `cordis.patch.yml` 的 `name` 才是解析依据。
+> 包名与目录名都是 `dsh-restart-button`，插件 id 仍是 `restart-button`（左栏入口与面板 key 用它）。加载时以 `cordis.patch.yml` 的 `name` 为准，目录名只是约定。
 
 没有运行时用户文件：插件不落盘任何东西，状态只有一个进程内的 `scheduled` 布尔值。
 
