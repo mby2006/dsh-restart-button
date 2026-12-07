@@ -115,7 +115,7 @@ function spawnHelper(kind, pid, executable, args, cwd) {
       env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
     },
   )
-  child.once('error', (error) => { console.error('[restart-button] relaunch helper failed:', error) })
+  child.once('error', (error) => { console.error('[dsh-restart-button] relaunch helper failed:', error) })
   child.unref()
 }
 
@@ -212,7 +212,7 @@ export function apply(ctx) {
           spawnHelper('process', process.pid, process.execPath, process.argv.slice(1), process.cwd())
         }
       } catch (error) {
-        console.error('[restart-button] could not schedule the restart:', error)
+        console.error('[dsh-restart-button] could not schedule the restart:', error)
         reply(res, 500, { ok: false, error: 'relaunch-failed' })
         return
       }

@@ -1,9 +1,20 @@
 {
-  "name": "@local/dsh-restart-button",
+  "name": "dsh-restart-button",
   "version": "1.0.0",
   "private": true,
-  "description": "Adds a restart button to the left sidebar footer that restarts DeepSeek Harness.",
+  "description": "Adds a Restart entry to the left sidebar's navigation list; confirming relaunches DeepSeek Harness — the desktop app or the standalone web host.",
   "type": "module",
+  "keywords": [
+    "dsh-plugin",
+    "dsh",
+    "deepseek-harness",
+    "restart"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mby2006/dsh-restart-button.git"
+  },
+  "homepage": "https://github.com/mby2006/dsh-restart-button#readme",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",

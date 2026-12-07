@@ -1,15 +1,15 @@
 <p align="center">
-  <img src="icon.svg" alt="restart-button" width="96">
+  <img src="icon.svg" alt="dsh-restart-button" width="96">
 </p>
 
-<h1 align="center">restart-button</h1>
+<h1 align="center">dsh-restart-button</h1>
 
 <p align="center">
   <em>DSH Web UI plugin · 重启按钮 —— 在左栏导航列表里加一个「重启」入口，确认后把 DeepSeek Harness 整个重启掉。</em>
 </p>
 
 <p align="center">
-  <a href="https://github.com/mby2006/restart-button"><img src="https://img.shields.io/github/stars/mby2006/restart-button?logo=github&label=Stars" alt="GitHub stars"></a>
+  <a href="https://github.com/mby2006/dsh-restart-button"><img src="https://img.shields.io/github/stars/mby2006/dsh-restart-button?logo=github&label=Stars" alt="GitHub stars"></a>
   <img src="https://img.shields.io/badge/dsh-plugin-purple" alt="DSH plugin">
   <img src="https://img.shields.io/badge/Desktop%20%7C%20Web-both-0078D6" alt="Desktop and Web">
   <br>
@@ -114,7 +114,7 @@ return (process.argv[1] ?? '').includes('dsh-desktop-host')
 **从 GitHub 安装**：
 
 ```sh
-dsh plugin --profile desktop add github:mby2006/restart-button
+dsh plugin --profile desktop add github:mby2006/dsh-restart-button
 ```
 
 安装后**重启应用**，左栏出现「重启」。
@@ -125,9 +125,9 @@ dsh plugin --profile desktop add github:mby2006/restart-button
 // ~/.dsh/profiles/desktop/package.json
 {
   "dependencies": {
-    "@local/dsh-restart-button": "link:.../plugins/restart-button"
+    "dsh-restart-button": "link:.../plugins/restart-button"
   },
-  "dsh": { "profile": { "bundles": ["@local/dsh-restart-button"] } }
+  "dsh": { "profile": { "bundles": ["dsh-restart-button"] } }
 }
 ```
 
@@ -165,17 +165,19 @@ Host 侧协议：
 ## 目录结构
 
 ```
-restart-button/
+dsh-restart-button/
 ├── index.js            【Host】两条路由 + isDesktopHost 判定 + 拉起重启辅助进程
 ├── client.js           【界面】左栏入口 + 确认卡片 + 轮询重连
 ├── icon.svg            左栏与商店页图标
 ├── locale/
 │   ├── zh.json         商店页标题 / 描述
 │   └── en.json         同上（英文）
-├── cordis.patch.yml    插件注册（id: restart-button）
+├── cordis.patch.yml    插件注册（id: restart-button，name: dsh-restart-button）
 ├── README.md           本文件
 └── package.json
 ```
+
+> 包名 `dsh-restart-button`，插件 id 仍是 `restart-button`。本地开发目录可以叫 `restart-button`，与包名不一致不影响加载 —— `cordis.patch.yml` 的 `name` 才是解析依据。
 
 没有运行时用户文件：插件不落盘任何东西，状态只有一个进程内的 `scheduled` 布尔值。
 
