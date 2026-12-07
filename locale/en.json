@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Restart button",
+    "description": "Adds a Restart entry to the left sidebar's navigation list, next to Plugins and Schedules. It opens a confirmation card; confirming restarts DeepSeek Harness: the desktop app closes and reopens itself, while a standalone dsh web host exits and is started again in the background with the same command, after which the page reconnects. Confirming interrupts running tasks and background jobs; Cancel returns to the conversation and changes nothing. The entry disappears when the plugin is removed."
+  }
+}
